@@ -6,3 +6,6 @@ site
 docs/Episodes/assets/images/Thumbs.db
 *.db
 docs/Episodes/assets/images/Thumbs.db
+
+# The site build hook must be committed
+!hooks/*.py
