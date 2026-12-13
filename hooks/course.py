@@ -254,7 +254,32 @@ def _episode_page(markdown, page):
     return md
 
 
+CHLIST_RE = re.compile(r"^([ \t]*)<!-- chapter-(links|cards): (\d+)-(\d+) -->[ \t]*$", re.M)
+
+
+def _chapter_lists(markdown, src):
+    """Replace <!-- chapter-links: 0-2 --> / <!-- chapter-cards: 0-2 --> with chapter lists."""
+    def repl(m):
+        pad, style, lo, hi = m.group(1), m.group(2), int(m.group(3)), int(m.group(4))
+        out = []
+        for num in sorted(n for n in CHAPTERS if lo <= n <= hi):
+            ch = CHAPTERS[num]
+            link = _rel(src, ch["src"])
+            eps = [e for e in EPISODES if EPISODES[e]["chapter"] == num]
+            hw = sum(1 for q in QUESTIONS if q["chapter"] == num)
+            if style == "links":
+                note = "" if eps else ' <span class="ch-planned">planned</span>'
+                out.append(f"{pad}- [{num}. {ch['title']}]({link}){note}")
+            else:
+                detail = (f"{len(eps)} episode{'s' if len(eps) != 1 else ''}" + (f" · {hw} homework" if hw else "")) if eps else "Planned"
+                out += [f"{pad}-   **[{num}. {ch['title']}]({link})**", "",
+                        f"{pad}    <span class=\"ch-detail\">{detail}</span>", ""]
+        return "\n".join(out)
+    return CHLIST_RE.sub(repl, markdown)
+
+
 def on_page_markdown(markdown, page, config, files):
+    markdown = _chapter_lists(markdown, page.file.src_uri)
     meta = page.meta or {}
     if "chapter" in meta:
         markdown = _chapter_page(markdown, page)

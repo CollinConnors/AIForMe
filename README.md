@@ -140,6 +140,7 @@ Add it under `## Class Activities` on the chapter page. `episode` is optional.
 ### A new chapter
 
 Create `docs/chapters/<chapter-slug>/index.md` with `chapter: <number>` and `title:` in the front matter, copy the section headings from an existing chapter (keep the `<!-- episode-list -->` line), and add the chapter to `nav` in `mkdocs.yml`.
+The homepage course map and the section pages (`docs/sections/*/index.md`) list chapters automatically through `<!-- chapter-links: 7-20 -->` and `<!-- chapter-cards: 7-20 -->` markers; widen the range if a section gains a chapter. A chapter with no episodes yet can be a single line in `nav` so the sidebar doesn't show an empty expand arrow.
 
 ### Slides, recordings and images
 
