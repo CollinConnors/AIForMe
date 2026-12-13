@@ -28,6 +28,7 @@ theme:
         name: Switch to light mode
   language: en #Site language: English
   features:
+    - navigation.tabs        # Shows the four course sections as tabs across the top
     - navigation.instant     # Enables client-side navigation for faster page loads (no full refresh)
     - navigation.tracking    # Updates the URL as the user scrolls, allowing deep links to headings
     - navigation.indexes     # Allows index.md files to act as section landing pages (useful for weekly modules)
@@ -36,6 +37,9 @@ theme:
     - content.code.copy     # Adds a copy-to-clipboard button to code blocks
     - search.highlight      # Highlights search terms within pages after a search
     - search.suggest        # Provides search suggestions as users type
+
+hooks:
+  - hooks/course.py       # Numbers homework, activities and references; builds the homework index (see README)
 
 plugins:
   - search                # Enables full-text, client-side search across the site
@@ -48,4 +52,211 @@ markdown_extensions:
   - pymdownx.details      # Adds collapsible sections using ??? syntax (used for Slides/Lecture/HW/References dropdowns)
   - pymdownx.superfences  # Allows code blocks and complex content (e.g., HTML iframes) inside admonitions/details without breaking formatting
   - attr_list             # Lets you add HTML attributes (e.g., width/height/style) directly to Markdown elements
+  - md_in_html            # Allows Markdown inside HTML blocks
+  - toc:
+      permalink: true
+      toc_depth: 2        # Keeps headings inside homework questions out of the page's table of contents
 
+extra:
+  status:
+    planned: Planned episode - not built yet
+
+nav:
+  - Home: index.md
+  - All Homework: homework.md
+  - "Section 1: Introduction":
+    - "0. Introduction to the Course":
+      - chapters/course-introduction/index.md
+      - "0.1 About This Website": chapters/course-introduction/about-this-website.md
+      - "0.2 Resources": chapters/course-introduction/resources.md
+      - "0.3 Course Overview": chapters/course-introduction/course-overview.md
+      - "0.4 For Students of CSC145": chapters/course-introduction/for-students-of-csc145.md
+      - "0.5 AI Tools at the University of Miami": chapters/course-introduction/ai-tools-at-the-university-of-miami.md
+      - "0.6 About the Authors": chapters/course-introduction/about-the-authors.md
+    - "1. Introduction to AI":
+      - chapters/introduction-to-ai/index.md
+      - "1.1 What Is Artificial Intelligence?": chapters/introduction-to-ai/what-is-artificial-intelligence.md
+      - "1.2 AI in Science Fiction vs. Real Life": chapters/introduction-to-ai/ai-in-science-fiction-vs-real-life.md
+      - "1.3 Narrow AI, General AI, and Superintelligence": chapters/introduction-to-ai/narrow-ai-general-ai-and-superintelligence.md
+      - "1.4 What AI Can and Can't Do Today": chapters/introduction-to-ai/what-ai-can-and-cant-do-today.md
+      - "1.5 Can Machines Think? The Turing Test": chapters/introduction-to-ai/can-machines-think-the-turing-test.md
+      - "1.6 The Chinese Room Argument": chapters/introduction-to-ai/the-chinese-room-argument.md
+      - "1.7 Can AI Be Conscious or Creative?": chapters/introduction-to-ai/can-ai-be-conscious-or-creative.md
+      - "1.8 When to Use AI and When to Do It Yourself": chapters/introduction-to-ai/when-to-use-ai-and-when-to-do-it-yourself.md
+      - "1.9 Checking AI's Work": chapters/introduction-to-ai/checking-ais-work.md
+    - "2. A Brief History of AI":
+      - chapters/history-of-ai/index.md
+      - "2.1 Early Computing": chapters/history-of-ai/early-computing.md
+      - "2.2 Early AI Landmarks (1940–1955)": chapters/history-of-ai/early-ai-landmarks-1940-1955.md
+      - "2.3 Early AI Conferences": chapters/history-of-ai/early-ai-conferences.md
+      - "2.4 History of AI in Games": chapters/history-of-ai/history-of-ai-in-games.md
+      - "2.5 History of AI in Mathematics": chapters/history-of-ai/history-of-ai-in-mathematics.md
+      - "2.6 History of AI in Language": chapters/history-of-ai/history-of-ai-in-language.md
+      - "2.7 History of AI Architecture": chapters/history-of-ai/history-of-ai-architecture.md
+      - "2.8 Modern AI Systems": chapters/history-of-ai/modern-ai-systems.md
+      - "2.9 The Future of AI": chapters/history-of-ai/the-future-of-ai.md
+  - "Section 2: AI Technical Details":
+    - "3. Introduction to Neural Networks":
+      - chapters/neural-networks/index.md
+      - "3.1 The Perceptron": chapters/neural-networks/the-perceptron.md
+      - "3.2 The Logical AND Problem": chapters/neural-networks/the-logical-and-problem.md
+      - "3.3 Solving the Logical AND Problem": chapters/neural-networks/solving-the-logical-and-problem.md
+      - "3.4 Parameters of the Perceptron": chapters/neural-networks/parameters-of-the-perceptron.md
+      - "3.5 The Multilayer Perceptron": chapters/neural-networks/the-multilayer-perceptron.md
+      - "3.6 TensorFlow Playground": chapters/neural-networks/tensorflow-playground.md
+      - "3.7 The Digit Recognition Problem": chapters/neural-networks/the-digit-recognition-problem.md
+      - "3.8 Solving the Digit Recognition Problem": chapters/neural-networks/solving-the-digit-recognition-problem.md
+      - "3.9 Introduction to Google Colab": chapters/neural-networks/introduction-to-google-colab.md
+      - "3.10 Recognizing Handwritten Digits": chapters/neural-networks/recognizing-handwritten-digits.md
+      - "3.11 Recognizing Your Own Handwriting": chapters/neural-networks/recognizing-your-own-handwriting.md
+    - "4. The Large Language Model":
+      - chapters/large-language-models/index.md
+      - "4.1 Introduction to LLMs": chapters/large-language-models/introduction-to-llms.md
+      - "4.2 Tokens": chapters/large-language-models/tokens.md
+      - "4.3 Embeddings": chapters/large-language-models/embeddings.md
+      - "4.4 Multi-Head Attention": chapters/large-language-models/multi-head-attention.md
+      - "4.5 The GPT-3 Architecture": chapters/large-language-models/the-gpt-3-architecture.md
+    - "5. AI Image Generation":
+      - chapters/image-generation/index.md
+      - "5.1 Pixel Recurrent Neural Networks": chapters/image-generation/pixel-recurrent-neural-networks.md
+      - "5.2 Denoising Diffusion Probabilistic Models": chapters/image-generation/denoising-diffusion-probabilistic-models.md
+      - "5.3 CLIP": chapters/image-generation/clip.md
+      - "5.4 unCLIP": chapters/image-generation/unclip.md
+      - "5.5 Stable Diffusion": chapters/image-generation/stable-diffusion.md
+    - "6. Agentic AI":
+      - chapters/agentic-ai/index.md
+      - "6.1 What Is Agentic AI": chapters/agentic-ai/what-is-agentic-ai.md
+      - "6.2 Google Gems": chapters/agentic-ai/google-gems.md
+      - "6.3 Advanced Agentic AI": chapters/agentic-ai/advanced-agentic-ai.md
+  - "Section 3: Using AI Tools":
+    - "7. Prompt Engineering Basics":
+      - chapters/prompt-engineering-basics/index.md
+      - "7.1 Why Do We Prompt Engineer?": chapters/prompt-engineering-basics/why-do-we-prompt-engineer.md
+      - "7.2 The System Prompt": chapters/prompt-engineering-basics/the-system-prompt.md
+      - "7.3 Model-Level Controls": chapters/prompt-engineering-basics/model-level-controls.md
+      - "7.4 A Taxonomy of Prompt Engineering": chapters/prompt-engineering-basics/a-taxonomy-of-prompt-engineering.md
+    - "8. Prompt Engineering Techniques":
+      - chapters/prompt-engineering-techniques/index.md
+      - "8.1 New Tasks Without Extensive Training": chapters/prompt-engineering-techniques/new-tasks-without-extensive-training.md
+      - "8.2 Reasoning and Logic": chapters/prompt-engineering-techniques/reasoning-and-logic.md
+      - "8.3 Reducing Hallucination": chapters/prompt-engineering-techniques/reducing-hallucination.md
+      - "8.4 User Interaction": chapters/prompt-engineering-techniques/user-interaction.md
+      - "8.5 Fine-Tuning and Optimization": chapters/prompt-engineering-techniques/fine-tuning-and-optimization.md
+      - "8.6 Knowledge-Based Reasoning and Generation": chapters/prompt-engineering-techniques/knowledge-based-reasoning-and-generation.md
+      - "8.7 Improving Consistency and Coherence": chapters/prompt-engineering-techniques/improving-consistency-and-coherence.md
+      - "8.8 Managing Emotions and Tone": chapters/prompt-engineering-techniques/managing-emotions-and-tone.md
+      - "8.9 Code Generation and Execution": chapters/prompt-engineering-techniques/code-generation-and-execution.md
+      - "8.10 Optimization and Efficiency": chapters/prompt-engineering-techniques/optimization-and-efficiency.md
+      - "8.11 Understanding User Intent": chapters/prompt-engineering-techniques/understanding-user-intent.md
+      - "8.12 Metacognition and Self-Reflection": chapters/prompt-engineering-techniques/metacognition-and-self-reflection.md
+      - "8.13 The Intern Method": chapters/prompt-engineering-techniques/the-intern-method.md
+    - "9. AI Power User Tips":
+      - chapters/ai-power-user-tips/index.md
+      - "9.1 ChatGPT": chapters/ai-power-user-tips/chatgpt.md
+      - "9.2 Claude": chapters/ai-power-user-tips/claude.md
+      - "9.3 Google Gemini": chapters/ai-power-user-tips/google-gemini.md
+      - "9.4 Microsoft Copilot": chapters/ai-power-user-tips/microsoft-copilot.md
+    - "10. AI for Writing":
+      - chapters/ai-for-writing/index.md
+      - "10.1 How AI Writes": chapters/ai-for-writing/how-ai-writes.md
+      - "10.2 The Tradeoffs of Writing with AI": chapters/ai-for-writing/the-tradeoffs-of-writing-with-ai.md
+      - "10.3 Why Writing Still Matters": chapters/ai-for-writing/why-writing-still-matters.md
+    - "11. Generating AI Images":
+      - chapters/generating-ai-images/index.md
+      - "11.1 Image Generation Challenges": chapters/generating-ai-images/image-generation-challenges.md
+      - "11.2 Writing Image Prompts": chapters/generating-ai-images/writing-image-prompts.md
+      - "11.3 Bias and Representation in AI Images": chapters/generating-ai-images/bias-and-representation-in-ai-images.md
+      - "11.4 The Limits of Image Generators": chapters/generating-ai-images/the-limits-of-image-generators.md
+      - "11.5 Creating Images for a Real Client": chapters/generating-ai-images/creating-images-for-a-real-client.md
+    - "12. AI for Science":
+      - chapters/ai-for-science/index.md
+      - "12.1 AI-Driven Discovery and Who Gets the Credit": chapters/ai-for-science/ai-driven-discovery-and-who-gets-the-credit.md
+      - "12.2 AI in Medical Diagnosis": chapters/ai-for-science/ai-in-medical-diagnosis.md
+      - "12.3 The Human Scientist's Role": chapters/ai-for-science/the-human-scientists-role.md
+    - "13. AI in Mathematics":
+      - chapters/ai-in-mathematics/index.md
+    - "14. AI as a Study Buddy":
+      - chapters/ai-study-buddy/index.md
+      - "14.1 Principles of Studying": chapters/ai-study-buddy/principles-of-studying.md
+      - "14.2 Retrieval Practice": chapters/ai-study-buddy/retrieval-practice.md
+      - "14.3 Spaced Repetition": chapters/ai-study-buddy/spaced-repetition.md
+      - "14.4 Interleaving": chapters/ai-study-buddy/interleaving.md
+      - "14.5 Blended Learning": chapters/ai-study-buddy/blended-learning.md
+      - "14.6 Active Learning": chapters/ai-study-buddy/active-learning.md
+      - "14.7 Instant Feedback": chapters/ai-study-buddy/instant-feedback.md
+      - "14.8 Metacognition": chapters/ai-study-buddy/metacognition.md
+    - "15. AI for Self-Help":
+      - chapters/ai-for-self-help/index.md
+    - "16. AI for Job Hunting":
+      - chapters/ai-for-job-hunting/index.md
+    - "17. AI in Business":
+      - chapters/ai-in-business/index.md
+      - "17.1 AI in Word, PowerPoint, and Excel": chapters/ai-in-business/ai-in-word-powerpoint-and-excel.md
+      - "17.2 Where Businesses Are Using AI Today": chapters/ai-in-business/where-businesses-are-using-ai-today.md
+      - "17.3 What Business Leaders Need to Know About AI": chapters/ai-in-business/what-business-leaders-need-to-know-about-ai.md
+    - "18. AI for Coding":
+      - chapters/ai-for-coding/index.md
+      - "18.1 Thinking Like a Programmer": chapters/ai-for-coding/thinking-like-a-programmer.md
+    - "19. AI in Robotics":
+      - chapters/ai-in-robotics/index.md
+    - "20. Evaluating AI Models":
+      - chapters/evaluating-ai-models/index.md
+      - "20.1 The Hierarchy of an AI Tool": chapters/evaluating-ai-models/the-hierarchy-of-an-ai-tool.md
+      - "20.2 Qualitative Performance": chapters/evaluating-ai-models/qualitative-performance.md
+      - "20.3 Marketing and Advertisements": chapters/evaluating-ai-models/marketing-and-advertisements.md
+      - "20.4 Quantitative Performance": chapters/evaluating-ai-models/quantitative-performance.md
+      - "20.5 Security, Privacy, and Compliance": chapters/evaluating-ai-models/security-privacy-and-compliance.md
+      - "20.6 Model Price": chapters/evaluating-ai-models/model-price.md
+      - "20.7 Intangibles": chapters/evaluating-ai-models/intangibles.md
+  - "Section 4: AI in Society":
+    - "21. AI and Society":
+      - chapters/ai-and-society/index.md
+      - "21.1 What Americans Think About AI": chapters/ai-and-society/what-americans-think-about-ai.md
+      - "21.2 What Politicians Think About AI": chapters/ai-and-society/what-politicians-think-about-ai.md
+      - "21.3 AI and the Environment": chapters/ai-and-society/ai-and-the-environment.md
+      - "21.4 AI Regulations": chapters/ai-and-society/ai-regulations.md
+      - "21.5 P(doom)": chapters/ai-and-society/p-doom.md
+      - "21.6 What Is a Deepfake?": chapters/ai-and-society/what-is-a-deepfake.md
+      - "21.7 Deepfakes and Elections": chapters/ai-and-society/deepfakes-and-elections.md
+      - "21.8 AI-Generated Misinformation and How to Spot It": chapters/ai-and-society/ai-generated-misinformation-and-how-to-spot-it.md
+    - "22. AI, Work, and the Economy":
+      - chapters/ai-work-economy/index.md
+      - "22.1 Will AI Take My Job? Tasks vs. Jobs": chapters/ai-work-economy/will-ai-take-my-job-tasks-vs-jobs.md
+      - "22.2 Which Jobs Are Most Exposed to AI": chapters/ai-work-economy/which-jobs-are-most-exposed-to-ai.md
+      - "22.3 New Jobs and Skills Created by AI": chapters/ai-work-economy/new-jobs-and-skills-created-by-ai.md
+      - "22.4 AI, Productivity, and Economic Growth": chapters/ai-work-economy/ai-productivity-and-economic-growth.md
+      - "22.5 Is There an AI Bubble?": chapters/ai-work-economy/is-there-an-ai-bubble.md
+    - "23. AI and Law":
+      - chapters/ai-and-law/index.md
+    - "24. AI Security and the OWASP Top 10 for LLMs":
+      - chapters/owasp-llm-top-10/index.md
+      - "24.1 AI Security Frameworks": chapters/owasp-llm-top-10/ai-security-frameworks.md
+      - "24.2 The OWASP Model": chapters/owasp-llm-top-10/the-owasp-model.md
+      - "24.3 LLM01 Prompt Injection": chapters/owasp-llm-top-10/llm01-prompt-injection.md
+      - "24.4 LLM02 Sensitive Information Disclosure": chapters/owasp-llm-top-10/llm02-sensitive-information-disclosure.md
+      - "24.5 LLM03 Supply Chain": chapters/owasp-llm-top-10/llm03-supply-chain.md
+      - "24.6 LLM04 Data and Model Poisoning": chapters/owasp-llm-top-10/llm04-data-and-model-poisoning.md
+      - "24.7 LLM05 Improper Output Handling": chapters/owasp-llm-top-10/llm05-improper-output-handling.md
+      - "24.8 LLM06 Excessive Agency": chapters/owasp-llm-top-10/llm06-excessive-agency.md
+      - "24.9 LLM07 System Prompt Leakage": chapters/owasp-llm-top-10/llm07-system-prompt-leakage.md
+      - "24.10 LLM08 Vector and Embedding Weaknesses": chapters/owasp-llm-top-10/llm08-vector-and-embedding-weaknesses.md
+      - "24.11 LLM09 Misinformation": chapters/owasp-llm-top-10/llm09-misinformation.md
+      - "24.12 LLM10 Unbounded Consumption": chapters/owasp-llm-top-10/llm10-unbounded-consumption.md
+    - "25. The NIST Framework":
+      - chapters/nist-framework/index.md
+      - "25.1 The NIST Framework": chapters/nist-framework/the-nist-framework.md
+      - "25.2 Govern": chapters/nist-framework/govern.md
+      - "25.3 Identify": chapters/nist-framework/identify.md
+      - "25.4 Protect": chapters/nist-framework/protect.md
+      - "25.5 Detect": chapters/nist-framework/detect.md
+      - "25.6 Respond": chapters/nist-framework/respond.md
+      - "25.7 Recover": chapters/nist-framework/recover.md
+    - "26. AI Ethics":
+      - chapters/ai-ethics/index.md
+      - "26.1 What Is AI Ethics?": chapters/ai-ethics/what-is-ai-ethics.md
+      - "26.2 Where AI Bias Comes From": chapters/ai-ethics/where-ai-bias-comes-from.md
+      - "26.3 Real-World Cases of AI Bias": chapters/ai-ethics/real-world-cases-of-ai-bias.md
+      - "26.4 What Makes an AI System Fair?": chapters/ai-ethics/what-makes-an-ai-system-fair.md
+      - "26.5 Explainability: Why Did the AI Decide That?": chapters/ai-ethics/explainability-why-did-the-ai-decide-that.md
+      - "26.6 Accountability: Who Is Responsible When AI Gets It Wrong?": chapters/ai-ethics/accountability-who-is-responsible-when-ai-gets-it-wrong.md
+  - "Appendix A: AI Tools": appendix/ai-tools.md

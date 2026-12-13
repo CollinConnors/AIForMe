@@ -118,3 +118,60 @@
   filter: brightness(1.05);
 }
 
+
+/* ---------------- Course structure (added for the chapter/episode layout) ---------------- */
+
+/* Class activities share the look of the other content blocks */
+.md-typeset .admonition.activity,
+.md-typeset details.activity {
+  border-color: #005030;
+}
+.md-typeset .admonition.activity > .admonition-title,
+.md-typeset details.activity > summary {
+  background-color: #005030;
+  color: #ffffff;
+}
+.md-typeset :is(.admonition.activity, details.activity) > :is(.admonition-title, summary)::before {
+  content: "\F0849" !important; /* account-group icon */
+  font-family: "Material Design Icons";
+  background: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  width: auto !important;
+  margin-right: .5rem;
+  color: #f47321;
+  display: inline-block;
+}
+.md-typeset details.activity > summary::after {
+  color: #f47321;
+  fill: #f47321;
+}
+
+/* Episode and question-type tags on homework questions */
+.md-typeset .hw-tag {
+  display: inline-block;
+  padding: 0 .6em;
+  margin: 0 .25em .4em 0;
+  border-radius: 1em;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.7;
+  border: 1px solid #005030;
+  color: #005030;
+  text-decoration: none;
+}
+.md-typeset a.hw-tag:hover { background: #005030; color: #ffffff; }
+.md-typeset .hw-type-experiment  { background: #e6f2ec; }
+.md-typeset .hw-type-opinion     { background: #fdeee4; border-color: #f47321; color: #a84a0f; }
+.md-typeset .hw-type-research    { background: #e8eef8; border-color: #2f5f9e; color: #2f5f9e; }
+.md-typeset .hw-type-calculation { background: #f1ecf7; border-color: #6a4c93; color: #6a4c93; }
+[data-md-color-scheme="slate"] .md-typeset .hw-tag { background: transparent; color: #ffffff; border-color: #f47321; }
+
+/* Reference labels such as [2.2.3] */
+.md-typeset .ref-label {
+  font-family: var(--md-code-font-family);
+  font-size: .8em;
+  color: #005030;
+  margin-right: .3em;
+}
+[data-md-color-scheme="slate"] .md-typeset .ref-label { color: #f47321; }
