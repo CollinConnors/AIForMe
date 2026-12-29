@@ -64,7 +64,7 @@ The course has four **sections**. Each section has numbered **chapters**, and ea
 
 Numbering is done by `hooks/course.py` when the site builds, so nothing has to be renumbered by hand:
 
-* **Homework** is numbered across the whole course in chapter order (Chapter 0 has Questions 1–8, Chapter 1 continues at 9, and so on). Adding a question to an early chapter shifts the numbers after it.
+* **Homework** is numbered across the whole course in chapter order (Chapter 0 has Questions 1–9, Chapter 1 continues at 10, and so on). Adding a question to an early chapter shifts the numbers after it.
 * **Class activities** are numbered per chapter (Activity 3.1, 3.2, …).
 * **References** are labeled `chapter.episode.reference`, so `2.2.3` is the third reference of Episode 2.2.
 * Every episode page lists the homework tied to it, every chapter page gets a table of its episodes, and `homework.md` (the **All Homework** page) is generated with every question.

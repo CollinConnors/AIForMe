@@ -123,6 +123,26 @@ Full lecture decks for this chapter. Slides for each episode will replace these 
 
     Your response should focus on exploration and idea generation rather than selecting a single final topic.
 
+??? homework "Final Project Sources and Thesis Statements"
+    episode: 0.4
+    type: Research
+
+    **Background:**  
+    Your final project is a poster about AI in a topic you care about. A good poster makes a claim and backs it up with evidence. Writing a thesis statement and finding a source early shows you which ideas have enough behind them to become a poster.
+
+    **Instructions:**  
+    Brainstorm five topics you could use for your final project poster. They can come from school, work, or your personal life.
+
+    For each of the five topics, include the following:
+
+      - The topic, in one sentence
+      - One source that supports it, such as a news article, research paper, or report, with a link and one or two sentences on what it says
+      - A thesis statement for the poster: one sentence that states the claim your poster would make
+
+    Open and read each source yourself. If you use AI to help you search, make sure the source is real and says what the AI claims it says.
+
+    You do not have to commit to any of these topics. You can use this work when you write your project proposal.
+
 <!-- Formerly question 002.1 -->
 ??? homework "Known vs. Approved AI Tools"
     episode: 0.5
